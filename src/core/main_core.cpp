@@ -3,7 +3,8 @@
 #include "logger.h"
 #include "viewer_iface.h"
 #include <iostream>
-
+#include <fstream>
+using namespace std;
 int main() {
     // Player State Primitives
     int playerFloor = 1;
@@ -41,10 +42,42 @@ int main() {
     std::cout << "===========================================\n";
     std::cout << " THE LAST TRAIN - SIMULATION INITIALIZED   \n";
     std::cout << "===========================================\n";
-
+    ifstream saveFile("out/savegame.txt");
+	if (saveFile.is_open())
+	{
+		saveFile.close();
+		char answer;
+		cout << "Enter Y if you want to resume saved game" << endl;
+		cin >> answer;
+		if (answer == 'y' || answer == 'Y')
+		{
+			if (!loadGameStateFromFile("out/savegame.txt", playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts))
+			{
+				cout << "Sorry, could not find your saved game" << endl;
+				return 1;
+			}
+		}
+	}
+	//the player picks a starting room if the room isnt already resumed.
+	if (!validateStartingRoom(playerFloor, playerRoom, horizontalConn))
+	{
+		cout << "Choose your starting room" << endl;
+		renderAsciiBuilding(0, 0, horizontalConn, roomEntities, entityCounts);
+	}
+	while (!validateStartingRoom(playerFloor, playerRoom, horizontalConn))
+	{
+		cout << "Enter starting floor between 1-5" << endl;
+		cin >> playerFloor;
+		cout << "Enter starting room between 1-4" << endl;
+		cin >> playerRoom;
+		if ((playerFloor != 1 && playerFloor != 2 && playerFloor != 3 && playerFloor != 4 && playerFloor != 5) || (playerRoom != 1 && playerRoom!= 2 && playerRoom !=3 && playerRoom !=4))
+		{	
+			cout << "Invalid coordinates entered" << endl;
+		}
+	}
     runSimulation(playerFloor, playerRoom, energy, time, score,
                   inventory, inventoryCount, objectives, emergencyTripsLeft,
                   horizontalConn, roomEntities, entityCounts);
-
+	
     return 0;
 }
