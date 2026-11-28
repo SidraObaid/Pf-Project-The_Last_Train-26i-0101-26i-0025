@@ -86,12 +86,16 @@ bool handleMoveCommand(int targetFloor, int targetRoom, int& currentFloor, int& 
   cout<<"Cannot move."<<endl;
   return false;}
  //use emergency lift trip
- if (connType=='2') {
-  if ((lift2Operational && hasItem(inventory, inventoryCount, ENT_LIFT_PASS))!=true) {
+ if (connType=='2'){
+  if ((lift2Operational || hasItem(inventory, inventoryCount, ENT_LIFT_PASS))!=true) {
    emergencyTripsLeft--;
-   removeItem(inventory, inventoryCount, ENT_EMERGENCY_CARD);}}
+   char tempInventory[MAX_INVENTORY_CAPACITY];
+   int tempCount=inventoryCount;
+   for (int i=0; i<inventoryCount; ++i) {
+    tempInventory[i]=inventory[i];}
+   removeItem(tempInventory, tempCount, ENT_EMERGENCY_CARD);}
  currentFloor=targetFloor;
- currentRoom=targetRoom;
+ currentRoom=targetRoom;}
 
  if (connType=='1' || connType=='2') {
   applyResourceDelta(energy, time, COST_MOVE_LIFT_ENERGY, COST_MOVE_LIFT_TIME);}
