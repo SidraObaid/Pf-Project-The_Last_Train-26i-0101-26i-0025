@@ -85,7 +85,7 @@ void renderAsciiBuilding(int playerFloor, int playerRoom, const char horizontalC
 	cout << endl;
 	cout << "P: player position, D: door, W: window, L: locked door, #: wall, L1/L2: lifts, S1/S2/S3: stairs" << endl;
 }
-void renderObjectivesChecklist(bool objectives[NUM_OBJECTIVES])
+void renderObjectivesChecklist(const bool objectives[NUM_OBJECTIVES])
 {
 	cout << "Objectives list :" << endl;
 	for (int i = 0; i < NUM_OBJECTIVES; i++)
