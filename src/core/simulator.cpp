@@ -30,6 +30,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     cout<<"Enter floor and room:"<<endl;
     cin>>targetFloor>>targetRoom;
     handleMoveCommand(targetFloor, targetRoom, playerFloor, playerRoom, energy, time, horizontalConn, inventory, inventoryCount, emergencyTripsLeft, objectives[OBJ_LIFT2_ACTIVE]);
+    renderAsciiBuilding(playerFloor, playerRoom, horizontalConn, roomEntities, entityCounts);
     break;
    case 2:
     handleInspectCommand(playerFloor, playerRoom, energy, time, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], objectives, score);
@@ -38,6 +39,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     cout<<"Enter item symbol to collect:"<<endl;
     cin>>symbol;
     handleCollectCommand(symbol, playerFloor, playerRoom, energy, time, score, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], inventory, inventoryCount, objectives);
+    renderAsciiBuilding(playerFloor, playerRoom, horizontalConn, roomEntities, entityCounts);
     break;
    case 4:
     cout<<"Enter item symbol to use:"<<endl;
