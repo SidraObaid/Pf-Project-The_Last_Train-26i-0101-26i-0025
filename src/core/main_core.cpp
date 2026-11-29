@@ -75,6 +75,7 @@ int main() {
 			cout << "Invalid coordinates entered" << endl;
 		}
 	}
+renderAsciiBuilding(playerFloor, playerRoom, horizontalConn, roomEntities, entityCounts);
     runSimulation(playerFloor, playerRoom, energy, time, score,
                   inventory, inventoryCount, objectives, emergencyTripsLeft,
                   horizontalConn, roomEntities, entityCounts);
