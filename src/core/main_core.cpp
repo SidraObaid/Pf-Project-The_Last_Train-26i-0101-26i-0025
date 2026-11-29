@@ -4,6 +4,7 @@
 #include "viewer_iface.h"
 #include <iostream>
 #include <fstream>
+#include <cstdlib>
 using namespace std;
 int main() {
     // Player State Primitives
@@ -49,6 +50,11 @@ int main() {
 		char answer;
 		cout << "Enter Y if you want to resume saved game" << endl;
 		cin >> answer;
+		if (cin.fail())
+		{	
+			cout << "Invalid entry" << endl;
+			return 1;
+		}
 		if (answer == 'y' || answer == 'Y')
 		{
 			if (!loadGameStateFromFile("out/savegame.txt", playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts))
@@ -68,8 +74,18 @@ int main() {
 	{
 		cout << "Enter starting floor between 1-5" << endl;
 		cin >> playerFloor;
+		if (cin.fail())
+		{
+			cout << "Invalid input" << endl;
+			cin.clear();
+		}
 		cout << "Enter starting room between 1-4" << endl;
 		cin >> playerRoom;
+		if (cin.fail())
+		{
+			cout << "Invalid input" << endl;
+			cin.clear();
+		}
 		if ((playerFloor != 1 && playerFloor != 2 && playerFloor != 3 && playerFloor != 4 && playerFloor != 5) || (playerRoom != 1 && playerRoom!= 2 && playerRoom !=3 && playerRoom !=4))
 		{	
 			cout << "Invalid coordinates entered" << endl;
