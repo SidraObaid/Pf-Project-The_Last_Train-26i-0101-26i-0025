@@ -25,20 +25,16 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
   cout<<"Enter choice:"<<endl;
   cin>>choice;
   if (cin.fail())
-		{
-			cout << "Invalid input" << endl;
-			return 1;
-		}
+  {cout << "Invalid input" << endl;
+   return;}
   // Run chosen action
   switch (choice) {
    case 1:
     cout<<"Enter floor and room:"<<endl;
     cin>>targetFloor>>targetRoom;
     if (cin.fail())
-		{
-			cout << "Invalid input" << endl;
-			return 1;
-		}
+    {cout << "Invalid input" << endl;
+    return;}
     handleMoveCommand(targetFloor, targetRoom, playerFloor, playerRoom, energy, time, horizontalConn, inventory, inventoryCount, emergencyTripsLeft, objectives[OBJ_LIFT2_ACTIVE]);
     renderAsciiBuilding(playerFloor, playerRoom, horizontalConn, roomEntities, entityCounts);
     break;
@@ -49,31 +45,25 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
     cout<<"Enter item symbol to collect:"<<endl;
     cin>>symbol;
     if (cin.fail())
-		{
-			cout << "Invalid input" << endl;
-			return 1;
-		}
+    {cout << "Invalid input" << endl;
+    return;}
     handleCollectCommand(symbol, playerFloor, playerRoom, energy, time, score, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1], inventory, inventoryCount, objectives);
     renderAsciiBuilding(playerFloor, playerRoom, horizontalConn, roomEntities, entityCounts);
     break;
    case 4:
     cout<<"Enter item symbol to use:"<<endl;
     cin>>symbol;
-     if (cin.fail())
-		{
-			cout << "Invalid input" << endl;
-			return 1;
-		}   
+    if (cin.fail())
+    {cout << "Invalid input" << endl;
+    return;}
     handleUseCommand(symbol, playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives);
     break;
    case 5:
     cout<<"Enter cabinet code:"<<endl;
     cin>>code;
     if (cin.fail())
-		{
-			cout << "Invalid input" << endl;
-			return 1;
-		}    
+    {cout << "Invalid input" << endl;
+    return;}
     handleUnlockCabinetCommand(code, playerFloor, playerRoom, objectives, score, roomEntities, entityCounts[playerFloor - 1][playerRoom - 1]);
     break;
    case 6:
