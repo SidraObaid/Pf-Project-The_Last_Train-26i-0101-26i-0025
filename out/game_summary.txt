@@ -1,10 +1,10 @@
                 GAME SUMMARY REPORT
 Outcome:DEFEAT
-Score: 10
-Remaining Energy: 92
-Remaining Time: 44
+Score: 0
+Remaining Energy: 96
+Remaining Time: 48
 Objectives:
-Master Key: DONE
+Master Key: NOT DONE
 Clue 4: NOT DONE
 Clue 2: NOT DONE
 Clue 7: NOT DONE
