@@ -88,36 +88,109 @@ void writeGameSummaryReport(const char* filename,
     for(int i=0;i<NUM_OBJECTIVES;i++){
         if(i==OBJ_MISSION_WON)
             continue;
-        if(i==OBJ_CLUE_4)
+        if(i==OBJ_CLUE_4){
             file<<"Clue 4: ";
-        else if(i==OBJ_CLUE_2)
-            file<<"Clue 2: ";
-        else if(i==OBJ_CLUE_7)
-            file<<"Clue 7: ";
-        else if(i==OBJ_MASTER_KEY)
-            file<<"Master Key: ";
-        else if(i==OBJ_FUSE_COLLECTED)
-            file<<"Fuse Collected: ";
-        else if(i==OBJ_LIFT_PASS)
-            file<<"Lift Pass: ";
-        else if(i==OBJ_TRAIN_KEY)
-            file<<"Train Key: ";
-        else if(i==OBJ_CAT_CARRIER)
-            file<<"Cat Carrier: ";
-        else if(i==OBJ_FUSE_INSTALLED)
-            file<<"Fuse Installed: ";
-        else if(i==OBJ_LIFT2_ACTIVE)
-            file<<"Lift 2 Active: ";
-        else if(i==OBJ_CAT_SECURED)
-            file<<"Cat Secured: ";
-        else if(i==OBJ_CABINET_UNLOCKED)
-            file<<"Cabinet Unlocked: ";
-        else if(i==OBJ_TRAIN_PREPARED)
-            file<<"Train Prepared: ";
-        // done/not done
+            // done/not done
         if(objectives[i]==true)
             file<<"DONE"<<endl;
-        else
+        else if(objectives[i]==false)
             file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_CLUE_2){
+            file<<"Clue 2: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_CLUE_7){
+            file<<"Clue 7: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_MASTER_KEY){
+            file<<"Master Key: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_FUSE_COLLECTED){
+            file<<"Fuse Collected: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_LIFT_PASS){
+            file<<"Lift Pass: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_TRAIN_KEY){
+            file<<"Train Key: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_CAT_CARRIER){
+            file<<"Cat Carrier: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_FUSE_INSTALLED){
+            file<<"Fuse Installed: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_LIFT2_ACTIVE){
+            file<<"Lift 2 Active: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_CAT_SECURED){
+            file<<"Cat Secured: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_CABINET_UNLOCKED){
+            file<<"Cabinet Unlocked: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}
+            
+        else if(i==OBJ_TRAIN_PREPARED){
+            file<<"Train Prepared: ";
+            // done/not done
+        if(objectives[i]==true)
+            file<<"DONE"<<endl;
+        else if(objectives[i]==false)
+            file<<"NOT DONE"<<endl;}}
+        
     file.close();
     cout<<"Summary report written successfully."<<endl;}
