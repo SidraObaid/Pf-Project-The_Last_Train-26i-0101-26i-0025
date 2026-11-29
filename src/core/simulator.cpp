@@ -93,9 +93,9 @@ bool handleMoveCommand(int targetFloor, int targetRoom, int& currentFloor, int& 
    int tempCount=inventoryCount;
    for (int i=0; i<inventoryCount; ++i) {
     tempInventory[i]=inventory[i];}
-   removeItem(tempInventory, tempCount, ENT_EMERGENCY_CARD);}
+   removeItem(tempInventory, tempCount, ENT_EMERGENCY_CARD);}}
  currentFloor=targetFloor;
- currentRoom=targetRoom;}
+ currentRoom=targetRoom;
 
  if (connType=='1' || connType=='2') {
   applyResourceDelta(energy, time, COST_MOVE_LIFT_ENERGY, COST_MOVE_LIFT_TIME);}

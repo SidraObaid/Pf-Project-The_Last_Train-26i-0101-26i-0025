@@ -1,0 +1,21 @@
+                GAME SUMMARY REPORT
+Outcome:DEFEAT
+Score: 10
+Remaining Energy: 92
+Remaining Time: 44
+Objectives:
+Master Key: DONE
+Clue 4: NOT DONE
+Clue 2: NOT DONE
+Clue 7: NOT DONE
+Cabinet Unlocked: NOT DONE
+Train Key: NOT DONE
+Fuse Collected: NOT DONE
+Fuse Installed: NOT DONE
+Lift Pass: NOT DONE
+Lift 2 Active: NOT DONE
+NOT DONE
+Cat Carrier: NOT DONE
+Cat Secured: NOT DONE
+Train Prepared: NOT DONE
+NOT DONE
