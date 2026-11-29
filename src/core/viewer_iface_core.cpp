@@ -23,6 +23,13 @@ void renderDashboard(int playerFloor, int playerRoom, int energy, int time, int 
 	}
 	cout << endl;
 	cout << "Emergency trips left: " << emergencyTripsLeft << endl;
+	cout << "KEY:-" << endl;
+	cout << "< = Master Key      ) = EnergyPacks       \\ = Emergency Tolkit" << endl; 
+	cout << "4 = Clue Digit      * = Fuse              ~ = Cat" << endl;
+	cout << "; = Control Panel   ( = Lift Pass         ! = Injured Passenger" << endl;
+	cout << "% = Medical Kit     $ = Emergency Access Card      2 = Clue Digit" << endl;
+	cout << "7 = Clue Digit      ^ = Train Key         @ = Cat Carrier" << endl;
+	cout << "& = Observation Token" << endl;
 }
 void renderRoomDetails(int floor, int room,const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCount)
 {
